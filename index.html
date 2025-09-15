@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>مرحله چهارم - بازی سایبری</title>
+  <style>
+    body {
+      background-color: #0f0f0f;
+      color: #00ffcc;
+      font-family: 'Vazirmatn', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+    input[type="password"] {
+      padding: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      background-color: #222;
+      color: #00ffcc;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #00ffcc;
+      border: none;
+      border-radius: 5px;
+      color: #000;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <h2>رمز مرحله ۴ را وارد کن</h2>
+<p>رمز کلمه می‌باشد.</p>
+  <input type="password" id="codeInput" placeholder="رمز عبور...">
+  <button onclick="checkCode()">بررسی</button>
+  <div id="result"></div>
+
+  <script>
+    function checkCode() {
+      const input = document.getElementById('codeInput').value.trim().toLowerCase();
+      const resultDiv = document.getElementById('result');
+      if (input === "olympic") {
+        resultDiv.innerHTML = `
+          <h3 style="font-size: 25px;">تبریک می‌گویم!</h3>
+          <p style="margin-top:20px; font-size: 22px;">
+          شما توانستید این مرحله ی سخت را پشت سر بگذارید، دیگر خبری از ویروس نیست و سیستم درحال بازگشت به حالت عادی میباشد.
+          </p>
+          <p style="margin-top:20px; font-size: 22px;">
+          شاید برایتان جالب باشد بدانید که، اسم رمزی این ویروس olympic games یا بازی های المپیک است.
+          </p>
+          <p style="margin-top:20px; font-size: 22px;">
+          با کمک شما اسم ویروس را فهمیدیم، راه نفوذش به سایت را کشف کردیم، علت سکوت سیستم‌ها را متوجه شدیم و همه چی را ایزوله کردیم تا خطری نداشته باشیم!
+          </p>
+          <p style="margin-top:20px; font-size: 22px;">
+          حالا دیگر می‌توانیم با خیال راحت‌ کارها را پیش ببریم.
+          </p>
+          <p style="margin-top:20px; font-size: 22px;">
+          <strong>اما بازی هنوز تمام نشده!</strong> مواظب باشید، دشمن همیشه در کمین است.
+          </p>
+        `;
+      } else {
+        resultDiv.innerHTML = "<p style='color:red;'>رمز اشتباه است. دوباره تلاش کن.</p>";
+      }
+    }
+  </script>
+</body>
+</html>
